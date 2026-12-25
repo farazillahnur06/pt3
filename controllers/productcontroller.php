@@ -5,7 +5,18 @@ class ProductController extends Controller {
     private $model;
 
     public function __construct() {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
         $this->model = $this->model("productmodel");
+    }
+
+    private function flash($message, $context = 'success') {
+        $_SESSION['flash'] = [
+            'message' => $message,
+            'context' => $context
+        ];
     }
 
     // Load dropdown options
@@ -21,8 +32,14 @@ class ProductController extends Controller {
     public function index() {
         $records = $this->model->readAll();
 
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
         $data = array_merge(
-            ["products" => $records],
+            [
+                "products" => $records,
+                "flash" => $flash
+            ],
             $this->getDropdownData()
         );
 
@@ -34,7 +51,10 @@ class ProductController extends Controller {
         $data = $_POST;
         $result = $this->model->create($data);
 
-        $this->index();
+        $this->flash('Product created successfully.', 'success');
+
+        header("Location: " . BASE_URL . "productcontroller");
+        exit;
     }
 
     // Edit a product
@@ -63,7 +83,10 @@ class ProductController extends Controller {
         $data = $_POST;
         $result = $this->model->update($data);
 
-        $this->index();
+        $this->flash('Product updated successfully.', 'success');
+
+        header("Location: " . BASE_URL . "productcontroller");
+        exit;
     }
 
     // Delete a product
@@ -72,9 +95,11 @@ class ProductController extends Controller {
 
         if ($record) {
             $result = $this->model->delete($id);
+            $this->flash('Product deleted successfully.', 'danger');
         }
 
-        $this->index();
+        header("Location: " . BASE_URL . "productcontroller");
+        exit;
     }
 }
 
