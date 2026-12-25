@@ -8,19 +8,26 @@ class OrderDetailController extends Controller {
     private $productModel;
 
     public function __construct() {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
         $this->detailModel = $this->model("orderdetailmodel");
         $this->orderModel = $this->model("ordermodel");
         $this->productModel = $this->model("productmodel");
+    }
+
+    private function flash($message, $context = 'success') {
+        $_SESSION['flash'] = [
+            'message' => $message,
+            'context' => $context
+        ];
     }
 
     // Display details belonging to one order
     public function index($orderNum = null) {
         if ($orderNum === null || $orderNum === '') {
             exit;
-        }
-
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
         }
 
         $order = $this->orderModel->readById($orderNum);
@@ -31,31 +38,30 @@ class OrderDetailController extends Controller {
 
         $_SESSION['current_order_num'] = $orderNum;
 
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
         $this->view("orderdetails", [
             "order" => $order,
             "details" => $this->detailModel->readByOrder($orderNum),
-            "products" => $this->productModel->readAll()
+            "products" => $this->productModel->readAll(),
+            "flash" => $flash
         ]);
     }
 
     // Save a new order detail
     public function save() {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-
         $data = $_POST;
         $this->detailModel->create($data);
 
-        $this->index($_SESSION['current_order_num']);
+        $this->flash('Order detail created successfully.', 'success');
+
+        header("Location: " . BASE_URL . "orderdetailcontroller/index/" . $_SESSION['current_order_num']);
+        exit;
     }
 
     // Edit an order detail
     public function edit($id) {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-
         $detail = $this->detailModel->readById($id);
 
         if (!$detail) {
@@ -74,22 +80,17 @@ class OrderDetailController extends Controller {
 
     // Update an order detail
     public function update() {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-
         $data = $_POST;
         $this->detailModel->update($data);
 
-        $this->index($_SESSION['current_order_num']);
+        $this->flash('Order detail updated successfully.', 'success');
+
+        header("Location: " . BASE_URL . "orderdetailcontroller/index/" . $_SESSION['current_order_num']);
+        exit;
     }
 
     // Delete an order detail
     public function delete($id) {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-
         $detail = $this->detailModel->readById($id);
 
         if (!$detail) {
@@ -100,7 +101,10 @@ class OrderDetailController extends Controller {
 
         $this->detailModel->delete($id);
 
-        $this->index($_SESSION['current_order_num']);
+        $this->flash('Order detail deleted successfully.', 'danger');
+
+        header("Location: " . BASE_URL . "orderdetailcontroller/index/" . $_SESSION['current_order_num']);
+        exit;
     }
 
 }
