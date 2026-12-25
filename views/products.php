@@ -70,6 +70,9 @@ $isEdit = isset($aproduct) && !empty($aproduct);
                         value="<?= $isEdit ? htmlspecialchars($aproduct['fld_product_num']) : '' ?>"
                         required
                     >
+                    <div class="invalid-feedback">
+                        Please enter the Product ID.
+                    </div>
                 </div>
 
                 <!-- Product Name -->
@@ -88,6 +91,9 @@ $isEdit = isset($aproduct) && !empty($aproduct);
                         value="<?= $isEdit ? htmlspecialchars($aproduct['fld_product_name']) : '' ?>"
                         required
                     >
+                    <div class="invalid-feedback">
+                        Please enter the Product Name.
+                    </div>
                 </div>
 
                 <!-- Product Price -->
@@ -108,6 +114,9 @@ $isEdit = isset($aproduct) && !empty($aproduct);
                         min="0"
                         step="0.01"
                     >
+                    <div class="invalid-feedback">
+                        Please enter a valid price (0 or more).
+                    </div>
                 </div>
 
                 <!-- Publisher -->
@@ -135,6 +144,9 @@ $isEdit = isset($aproduct) && !empty($aproduct);
                         <?php endforeach; ?>
 
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a Publisher.
+                    </div>
                 </div>
 
                 <!-- Instrument -->
@@ -162,6 +174,9 @@ $isEdit = isset($aproduct) && !empty($aproduct);
                         <?php endforeach; ?>
 
                     </select>
+                    <div class="invalid-feedback">
+                        Please select an Instrument.
+                    </div>
                 </div>
 
                 <!-- Difficulty Level -->
@@ -189,6 +204,9 @@ $isEdit = isset($aproduct) && !empty($aproduct);
                         <?php endforeach; ?>
 
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a Difficulty Level.
+                    </div>
                 </div>
 
                 <!-- Quantity -->
@@ -208,6 +226,9 @@ $isEdit = isset($aproduct) && !empty($aproduct);
                         required
                         min="0"
                     >
+                    <div class="invalid-feedback">
+                        Please enter a quantity (0 or more).
+                    </div>
                 </div>
 
                 <!-- Product Image -->
