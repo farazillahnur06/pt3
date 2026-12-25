@@ -1,4 +1,3 @@
-
 <?php
 ob_start();
 ?>
@@ -73,6 +72,9 @@ ob_start();
                         <?php endforeach; ?>
 
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a Product.
+                    </div>
                 </div>
 
                 <div class="col-md-4">
@@ -89,6 +91,9 @@ ob_start();
                         value="<?= htmlspecialchars($adetail['fld_order_detail_quantity'] ?? '1') ?>"
                         required
                     >
+                    <div class="invalid-feedback">
+                        Please enter a valid Quantity.
+                    </div>
                 </div>
 
             </div>

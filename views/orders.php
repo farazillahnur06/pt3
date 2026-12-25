@@ -49,6 +49,9 @@ ob_start();
                         value="<?= htmlspecialchars($orderDate) ?>"
                         required
                     >
+                    <div class="invalid-feedback">
+                        Please select an Order Date.
+                    </div>
                 </div>
 
                 <div class="col-md-4">
@@ -70,6 +73,9 @@ ob_start();
                         <?php endforeach; ?>
 
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a Staff.
+                    </div>
                 </div>
 
                 <div class="col-md-4">
@@ -91,6 +97,9 @@ ob_start();
                         <?php endforeach; ?>
 
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a Customer.
+                    </div>
                 </div>
 
             </div>

@@ -54,6 +54,9 @@ $isEdit = isset($acustomer) && !empty($acustomer);
                         class="form-control" placeholder="Enter Customer ID"
                         value="<?= $isEdit ? htmlspecialchars($acustomer['fld_customer_num']) : '' ?>"
                         required>
+                    <div class="invalid-feedback">
+                        Please enter the Customer ID.
+                    </div>
                 </div>
 
                 <!-- Name -->
@@ -65,6 +68,9 @@ $isEdit = isset($acustomer) && !empty($acustomer);
                         class="form-control" placeholder="Enter Customer Name"
                         value="<?= $isEdit ? htmlspecialchars($acustomer['fld_customer_name']) : '' ?>"
                         required>
+                    <div class="invalid-feedback">
+                        Please enter the Customer Name.
+                    </div>
                 </div>
 
                 <!-- Gender -->
@@ -84,6 +90,9 @@ $isEdit = isset($acustomer) && !empty($acustomer);
                             Female
                         </option>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a Gender.
+                    </div>
                 </div>
 
                 <!-- Phone Number -->
@@ -95,6 +104,9 @@ $isEdit = isset($acustomer) && !empty($acustomer);
                         class="form-control" placeholder="Enter Phone Number"
                         value="<?= $isEdit ? htmlspecialchars($acustomer['fld_customer_phone']) : '' ?>"
                         required>
+                    <div class="invalid-feedback">
+                        Please enter the Phone Number.
+                    </div>
                 </div>
 
                 <!-- Register Date -->
@@ -106,6 +118,9 @@ $isEdit = isset($acustomer) && !empty($acustomer);
                         id="customer_register_date" class="form-control"
                         value="<?= $isEdit ? htmlspecialchars($acustomer['fld_customer_register_date']) : '' ?>"
                         required>
+                    <div class="invalid-feedback">
+                        Please select a Register Date.
+                    </div>
                 </div>
 
             </div>

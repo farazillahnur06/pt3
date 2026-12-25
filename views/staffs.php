@@ -55,6 +55,9 @@ $isEdit = isset($astaff) && !empty($astaff);
                         class="form-control" placeholder="Enter Staff ID"
                         value="<?= $isEdit ? htmlspecialchars($astaff['fld_staff_num']) : '' ?>"
                         required>
+                    <div class="invalid-feedback">
+                        Please enter the Staff ID.
+                    </div>
                 </div>
 
                 <!-- Name -->
@@ -67,6 +70,9 @@ $isEdit = isset($astaff) && !empty($astaff);
                         class="form-control" placeholder="Enter Staff Name"
                         value="<?= $isEdit ? htmlspecialchars($astaff['fld_staff_name']) : '' ?>"
                         required>
+                    <div class="invalid-feedback">
+                        Please enter the Staff Name.
+                    </div>
                 </div>
 
                 <!-- Phone Number -->
@@ -79,6 +85,9 @@ $isEdit = isset($astaff) && !empty($astaff);
                         class="form-control" placeholder="Enter Phone Number"
                         value="<?= $isEdit ? htmlspecialchars($astaff['fld_staff_phone']) : '' ?>"
                         required>
+                    <div class="invalid-feedback">
+                        Please enter the Phone Number.
+                    </div>
                 </div>
 
                 <!-- Email Address -->
@@ -91,6 +100,9 @@ $isEdit = isset($astaff) && !empty($astaff);
                         class="form-control" placeholder="Enter Email Address"
                         value="<?= $isEdit ? htmlspecialchars($astaff['fld_staff_email']) : '' ?>"
                         required>
+                    <div class="invalid-feedback">
+                        Please enter a valid Email Address.
+                    </div>
                 </div>
 
             </div>
