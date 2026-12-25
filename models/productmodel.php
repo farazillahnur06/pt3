@@ -49,18 +49,18 @@ class ProductModel {
     }
 
     // read all unique difficulty levels for the dropdown
-    public function readDifficulties() {
-        $sql = "SELECT DISTINCT fld_product_difficulty
-                FROM tbl_products_a220127
-                WHERE fld_product_difficulty IS NOT NULL
-                AND TRIM(fld_product_difficulty) != ''
-                ORDER BY fld_product_difficulty ASC";
+public function readDifficulties() {
+    $sql = "SELECT DISTINCT fld_product_difficulty
+            FROM tbl_products_a220127
+            WHERE fld_product_difficulty IS NOT NULL
+            AND TRIM(fld_product_difficulty) != ''
+            ORDER BY FIELD(fld_product_difficulty, 'Advanced', 'Intermediate', 'Beginner')";
 
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute();
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute();
 
-        return $stmt->fetchAll(PDO::FETCH_COLUMN);
-    }
+    return $stmt->fetchAll(PDO::FETCH_COLUMN);
+}
 
     // create a new record
     public function create($data) {
