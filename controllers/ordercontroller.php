@@ -9,18 +9,33 @@ class OrderController extends Controller {
     private $orderDetailModel;
 
     public function __construct() {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
         $this->orderModel = $this->model("ordermodel");
         $this->customerModel = $this->model("customermodel");
         $this->staffModel = $this->model("staffmodel");
         $this->orderDetailModel = $this->model("orderdetailmodel");
     }
 
+    private function flash($message, $context = 'success') {
+        $_SESSION['flash'] = [
+            'message' => $message,
+            'context' => $context
+        ];
+    }
+
     // Display all orders
     public function index() {
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
         $this->view("orders", [
             "orders" => $this->orderModel->readAll(),
             "customers" => $this->customerModel->readAll(),
-            "staffs" => $this->staffModel->readAll()
+            "staffs" => $this->staffModel->readAll(),
+            "flash" => $flash
         ]);
     }
 
@@ -29,7 +44,10 @@ class OrderController extends Controller {
         $data = $_POST;
         $orderNum = $this->orderModel->create($data);
 
-        $this->index();
+        $this->flash('Order created successfully.', 'success');
+
+        header("Location: " . BASE_URL . "ordercontroller");
+        exit;
     }
 
     // Edit an order
@@ -53,7 +71,10 @@ class OrderController extends Controller {
         $data = $_POST;
         $this->orderModel->update($data);
 
-        $this->index();
+        $this->flash('Order updated successfully.', 'success');
+
+        header("Location: " . BASE_URL . "ordercontroller");
+        exit;
     }
 
     // Delete an order
@@ -65,7 +86,11 @@ class OrderController extends Controller {
         }
 
         $this->orderModel->delete($id);
-        $this->index();
+
+        $this->flash('Order deleted successfully.', 'danger');
+
+        header("Location: " . BASE_URL . "ordercontroller");
+        exit;
     }
 
     // Generate invoice for an order
